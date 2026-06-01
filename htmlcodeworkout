@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Body Recomposition Plan for Women</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,'Times New Roman',serif;background:#F9F6F1;color:#2D2D2D}
+.wrap{max-width:700px;margin:0 auto;padding-bottom:60px}
+.hero{background:#2D2D2D;padding:40px 28px 32px;position:relative;overflow:hidden}
+.hero-circle{position:absolute;top:-40px;right:-40px;width:200px;height:200px;border-radius:50%;background:rgba(200,169,126,.15)}
+.eyebrow{font-size:11px;letter-spacing:4px;color:#C8A97E;text-transform:uppercase;margin-bottom:10px;font-family:'Helvetica Neue',sans-serif;font-weight:500}
+.hero h1{font-size:32px;font-weight:700;color:#F9F6F1;line-height:1.15;margin:0 0 8px;letter-spacing:-.5px}
+.hero h1 span{color:#C8A97E}
+.hero-sub{color:#aaa;font-size:14px;margin:12px 0 0;font-family:'Helvetica Neue',sans-serif;font-weight:300;line-height:1.6}
+.wk-counter{margin-top:24px;display:flex;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(200,169,126,.3);border-radius:10px;padding:10px 16px;width:fit-content}
+.wk-left{font-family:'Helvetica Neue',sans-serif;margin-right:16px}
+.wk-label{font-size:10px;letter-spacing:3px;color:#C8A97E;text-transform:uppercase;font-weight:600}
+.wk-controls{display:flex;align-items:center;gap:12px;margin-top:4px}
+.wk-btn{width:28px;height:28px;border-radius:50%;border:1.5px solid rgba(200,169,126,.5);background:transparent;color:#C8A97E;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1}
+.wk-btn:disabled{color:#555;cursor:not-allowed}
+.wk-num{font-size:26px;font-weight:700;color:#F9F6F1;font-family:Georgia,serif;min-width:32px;text-align:center}
+.wk-right{border-left:1px solid rgba(200,169,126,.2);padding-left:16px;font-family:'Helvetica Neue',sans-serif}
+.wk-of{font-size:10px;letter-spacing:3px;color:#C8A97E;text-transform:uppercase;font-weight:600}
+.wk-phase{font-size:12px;color:#888;margin-top:4px}
+.phase-tabs{display:flex;background:#EDE9E2;border-bottom:1px solid #D9D3C8}
+.ptab{flex:1;padding:14px 6px;border:none;border-bottom:3px solid transparent;cursor:pointer;background:transparent;transition:all .2s;font-family:'Helvetica Neue',sans-serif}
+.ptab.active{background:#F9F6F1}
+.ptab-ey{font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:600}
+.ptab-name{font-size:15px;font-weight:700;color:#2D2D2D;font-family:Georgia,serif}
+.ptab-mo{font-size:11px;color:#888;font-family:sans-serif}
+.content{padding:20px 20px 0}
+.focus-bar{border-left:3px solid;padding:12px 16px;margin-bottom:20px;border-radius:0 6px 6px 0}
+.focus-ey{font-size:11px;text-transform:uppercase;letter-spacing:2px;font-family:sans-serif;font-weight:600;margin-bottom:3px}
+.focus-txt{font-size:14px;color:#333;font-family:Georgia,serif;line-height:1.5}
+.sub-tabs{display:flex;gap:6px;margin-bottom:20px}
+.stab{padding:7px 18px;border:1.5px solid #D0C8BE;border-radius:20px;background:transparent;color:#666;font-size:12px;font-family:sans-serif;font-weight:600;text-transform:capitalize;letter-spacing:1px;cursor:pointer;transition:all .2s}
+.sched-week{font-size:13px;color:#888;font-family:sans-serif;margin-bottom:12px}
+.sched-list{display:flex;flex-direction:column;gap:8px}
+.sched-item{display:flex;align-items:center;gap:12px;background:#fff;border-radius:10px;padding:12px 16px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.sched-day{width:40px;font-size:11px;font-weight:700;color:#888;font-family:sans-serif;text-transform:uppercase;letter-spacing:1px;flex-shrink:0}
+.sched-icon{font-size:18px;width:28px;text-align:center;flex-shrink:0}
+.sched-lbl{flex:1;font-size:14px;font-weight:600;font-family:sans-serif;color:#2D2D2D}
+.type-badge{font-size:10px;font-weight:700;padding:3px 9px;border-radius:10px;letter-spacing:.5px;font-family:sans-serif;text-transform:uppercase}
+.wtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.wtab{padding:6px 14px;border:1.5px solid #D0C8BE;border-radius:16px;background:transparent;color:#555;font-size:12px;font-family:sans-serif;font-weight:600;cursor:pointer;transition:all .2s}
+.ex-row{display:flex;align-items:flex-start;gap:12px;padding:13px 0;border-bottom:1px solid #EDE9E2}
+.ex-row:last-child{border-bottom:none}
+.ex-num{width:26px;height:26px;border-radius:50%;border:1.5px solid;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;font-family:sans-serif}
+.ex-info{flex:1}
+.ex-name{font-size:14px;font-weight:600;font-family:sans-serif;color:#2D2D2D;margin-bottom:2px}
+.ex-note{font-size:12px;color:#888;font-family:sans-serif}
+.ex-meta{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.sets-badge{font-size:12px;font-weight:700;font-family:sans-serif;padding:3px 10px;border-radius:8px;white-space:nowrap}
+.wt-badge{font-size:11px;font-weight:600;color:#666;font-family:sans-serif;background:#F0EDE8;padding:2px 8px;border-radius:8px;white-space:nowrap}
+.nut-sec{padding:28px 20px 0}
+.sec-ey{font-size:11px;letter-spacing:3px;color:#C8A97E;text-transform:uppercase;font-family:sans-serif;font-weight:600;margin-bottom:4px}
+.sec-h2{font-size:20px;margin:0 0 16px;font-family:Georgia,serif}
+.nut-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nut-card{background:#fff;border-radius:10px;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.nut-ico{font-size:22px;margin-bottom:6px}
+.nut-title{font-size:13px;font-weight:700;font-family:sans-serif;margin-bottom:4px;color:#2D2D2D}
+.nut-tip{font-size:12px;color:#666;font-family:sans-serif;line-height:1.5}
+.tips-sec{margin:24px 20px 0;background:#2D2D2D;border-radius:14px;padding:20px}
+.tip-row{display:flex;gap:10px;margin-bottom:10px;align-items:flex-start}
+.tip-arrow{color:#C8A97E;font-size:14px;margin-top:1px;flex-shrink:0}
+.tip-txt{font-size:13px;color:#ccc;font-family:sans-serif;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-circle"></div>
+    <div class="eyebrow">3-Month Program</div>
+    <h1>Body Recomposition<br><span>for Women</span></h1>
+    <p class="hero-sub">Home-based &middot; Dumbbells, Bands &amp; Mat &middot; 5&ndash;6 days/week &middot; Walking included</p>
+    <div class="wk-counter">
+      <div class="wk-left">
+        <div class="wk-label">Current Week</div>
+        <div class="wk-controls">
+          <button class="wk-btn" id="prevWk" aria-label="Previous week">&minus;</button>
+          <span class="wk-num" id="wkNum">1</span>
+          <button class="wk-btn" id="nextWk" aria-label="Next week">+</button>
+        </div>
+      </div>
+      <div class="wk-right">
+        <div class="wk-of">of 12</div>
+        <div class="wk-phase" id="wkPhase">Phase 1 &middot; Foundation</div>
+      </div>
+    </div>
+  </div>
+  <div class="phase-tabs" id="phaseTabs"></div>
+  <div class="content">
+    <div class="focus-bar" id="focusBar">
+      <div class="focus-ey" id="focusEy">Phase Focus</div>
+      <div class="focus-txt" id="focusTxt"></div>
+    </div>
+    <div class="sub-tabs">
+      <button class="stab" id="schedBtn" onclick="setTab('schedule')">Schedule</button>
+      <button class="stab" id="workBtn" onclick="setTab('workouts')">Workouts</button>
+    </div>
+    <div id="schedView"></div>
+    <div id="workView" style="display:none"></div>
+  </div>
+  <div class="nut-sec">
+    <div class="sec-ey">Nutrition &amp; Recovery</div>
+    <h2 class="sec-h2">Fuel the Recomp</h2>
+    <div class="nut-grid" id="nutGrid"></div>
+  </div>
+  <div class="tips-sec">
+    <div class="sec-ey" style="margin-bottom:10px">Key Principles</div>
+    <div id="tipsList"></div>
+  </div>
+</div>
+<script>
+var plan = {
+  phases: [
+    {
+      number: 1, name: 'Foundation', months: 'Month 1',
+      color: '#C8A97E', accent: '#F5ECD7',
+      focus: 'Build movement patterns, establish routine, activate muscles',
+      weeks: [{ label: 'Weeks 1-4', schedule: [
+        { day: 'Mon', type: 'Strength', label: 'Full Body A', icon: '💪' },
+        { day: 'Tue', type: 'Walk', label: '30-40 min brisk walk', icon: '🚶‍♀️' },
+        { day: 'Wed', type: 'Strength', label: 'Full Body B', icon: '💪' },
+        { day: 'Thu', type: 'Walk', label: '30 min walk + 10 min stretch', icon: '🚶‍♀️' },
+        { day: 'Fri', type: 'Strength', label: 'Full Body A', icon: '💪' },
+        { day: 'Sat', type: 'Walk', label: '45-60 min easy walk', icon: '🚶‍♀️' },
+        { day: 'Sun', type: 'Rest', label: 'Rest / gentle yoga', icon: '🧘‍♀️' }
+      ]}],
+      workouts: [
+        { name: 'Full Body A', exercises: [
+          { name: 'Goblet Squat (dumbbell)', sets: '3x10-12', note: 'Drive knees out', weight: '10-15 lbs' },
+          { name: 'Push-Up', sets: '3x8-10', note: 'Modify on knees if needed', weight: 'Bodyweight' },
+          { name: 'Dumbbell Romanian Deadlift', sets: '3x10', note: 'Hinge at hips', weight: '12-20 lbs' },
+          { name: 'Bent-Over Dumbbell Row', sets: '3x10 each', note: 'Squeeze shoulder blade', weight: '10-15 lbs' },
+          { name: 'Glute Bridge', sets: '3x15', note: 'Pause at top', weight: 'Bodyweight' },
+          { name: 'Plank Hold', sets: '3x20-30 sec', note: 'Neutral spine', weight: 'Bodyweight' }
+        ]},
+        { name: 'Full Body B', exercises: [
+          { name: 'Reverse Lunge (dumbbell)', sets: '3x10 each', note: 'Step back, not forward', weight: '8-12 lbs' },
+          { name: 'Dumbbell Shoulder Press', sets: '3x10-12', note: 'Core tight', weight: '8-12 lbs' },
+          { name: 'Resistance Band Hip Thrust', sets: '3x15', note: 'Band above knees', weight: 'Band only' },
+          { name: 'Dumbbell Bicep Curl', sets: '3x12', note: 'Slow lower', weight: '8-12 lbs' },
+          { name: 'Tricep Dip (chair)', sets: '3x10', note: 'Elbows back', weight: 'Bodyweight' },
+          { name: 'Dead Bug', sets: '3x8 each side', note: 'Low back flat', weight: 'Bodyweight' }
+        ]}
+      ]
+    },
+    {
+      number: 2, name: 'Build', months: 'Month 2',
+      color: '#8E6BAA', accent: '#EDE5F5',
+      focus: 'Increase volume & intensity, introduce supersets, longer walks',
+      weeks: [{ label: 'Weeks 5-8', schedule: [
+        { day: 'Mon', type: 'Strength', label: 'Lower Body', icon: '💪' },
+        { day: 'Tue', type: 'Walk', label: '45 min brisk walk', icon: '🚶‍♀️' },
+        { day: 'Wed', type: 'Strength', label: 'Upper Body', icon: '💪' },
+        { day: 'Thu', type: 'Active', label: '30 min walk + core', icon: '🔥' },
+        { day: 'Fri', type: 'Strength', label: 'Full Body Superset', icon: '💪' },
+        { day: 'Sat', type: 'Walk', label: '60 min power walk', icon: '🚶‍♀️' },
+        { day: 'Sun', type: 'Rest', label: 'Rest / stretch', icon: '🧘‍♀️' }
+      ]}],
+      workouts: [
+        { name: 'Lower Body', exercises: [
+          { name: 'Dumbbell Sumo Squat', sets: '4x12', note: 'Wide stance, toes out', weight: '15-20 lbs' },
+          { name: 'Bulgarian Split Squat', sets: '3x10 each', note: 'Rear foot elevated', weight: '10-15 lbs' },
+          { name: 'Dumbbell Deadlift', sets: '4x10', note: 'Flat back throughout', weight: '20-25 lbs' },
+          { name: 'Band Lateral Walk', sets: '3x15 each', note: 'Band above knees', weight: 'Band only' },
+          { name: 'Single-Leg Glute Bridge', sets: '3x12 each', note: 'Drive through heel', weight: 'Bodyweight' },
+          { name: 'Calf Raise (dumbbell)', sets: '3x15', note: 'Full range of motion', weight: '12-15 lbs' }
+        ]},
+        { name: 'Upper Body', exercises: [
+          { name: 'Dumbbell Chest Press (floor)', sets: '4x10-12', note: 'Elbows 45 deg from body', weight: '12-15 lbs' },
+          { name: 'Dumbbell Row', sets: '4x10 each', note: 'Row to hip, not armpit', weight: '15-20 lbs' },
+          { name: 'Arnold Press', sets: '3x10', note: 'Rotate at top', weight: '10-12 lbs' },
+          { name: 'Band Pull-Apart', sets: '3x15', note: 'Keep arms straight', weight: 'Band only' },
+          { name: 'Hammer Curl', sets: '3x12', note: 'Neutral grip', weight: '10-12 lbs' },
+          { name: 'Overhead Tricep Extension', sets: '3x12', note: 'Elbows close to head', weight: '8-12 lbs' }
+        ]},
+        { name: 'Full Body Superset', exercises: [
+          { name: 'Squat + Shoulder Press (DB)', sets: '3x10', note: 'Superset A1+A2', weight: '12-15 lbs' },
+          { name: 'Deadlift + Bent Row (DB)', sets: '3x10', note: 'Superset B1+B2', weight: '15-20 lbs' },
+          { name: 'Lunge + Bicep Curl (DB)', sets: '3x10 each', note: 'Superset C1+C2', weight: '10-12 lbs' },
+          { name: 'Plank + Band Row', sets: '3x12', note: 'Superset D1+D2', weight: 'Band only' }
+        ]}
+      ]
+    },
+    {
+      number: 3, name: 'Sculpt', months: 'Month 3',
+      color: '#5A8A6A', accent: '#E2F0E6',
+      focus: 'Progressive overload, metabolic circuits, peak conditioning',
+      weeks: [{ label: 'Weeks 9-12', schedule: [
+        { day: 'Mon', type: 'Strength', label: 'Lower Body Heavy', icon: '💪' },
+        { day: 'Tue', type: 'Walk', label: '50 min brisk walk', icon: '🚶‍♀️' },
+        { day: 'Wed', type: 'Strength', label: 'Upper Body + Core', icon: '💪' },
+        { day: 'Thu', type: 'Active', label: 'Walk + metabolic circuit', icon: '🔥' },
+        { day: 'Fri', type: 'Strength', label: 'Full Body Circuit', icon: '💪' },
+        { day: 'Sat', type: 'Walk', label: '60-75 min walk', icon: '🚶‍♀️' },
+        { day: 'Sun', type: 'Rest', label: 'Rest / mobility', icon: '🧘‍♀️' }
+      ]}],
+      workouts: [
+        { name: 'Lower Body Heavy', exercises: [
+          { name: 'Dumbbell Squat (heavy)', sets: '4x8', note: 'Heavier than month 2', weight: '25-35 lbs' },
+          { name: 'Bulgarian Split Squat (DB)', sets: '4x8 each', note: 'Add weight progressively', weight: '15-20 lbs' },
+          { name: 'Romanian Deadlift (DB)', sets: '4x10', note: 'Full hip hinge', weight: '25-30 lbs' },
+          { name: 'Band Clamshell', sets: '3x20 each', note: 'Rotate hip open', weight: 'Band only' },
+          { name: 'Weighted Glute Bridge', sets: '4x15', note: 'DB on hips', weight: '20-30 lbs' },
+          { name: 'Wall Sit', sets: '3x45 sec', note: 'Thighs parallel to floor', weight: 'Bodyweight' }
+        ]},
+        { name: 'Upper Body + Core', exercises: [
+          { name: 'Push-Up Variation (incline/decline)', sets: '4x12', note: 'Progress angle', weight: 'Bodyweight' },
+          { name: 'Dumbbell Row (heavy)', sets: '4x10 each', note: 'Full range', weight: '20-25 lbs' },
+          { name: 'Lateral Raise (DB)', sets: '3x15', note: 'Slight bend in elbow', weight: '8-10 lbs' },
+          { name: 'Face Pull (band)', sets: '3x15', note: 'Pull to forehead', weight: 'Band only' },
+          { name: 'Hollow Body Hold', sets: '3x30 sec', note: 'Lower back pressed down', weight: 'Bodyweight' },
+          { name: 'Russian Twist (DB)', sets: '3x20 total', note: 'Feet elevated', weight: '8-10 lbs' }
+        ]},
+        { name: 'Full Body Circuit', exercises: [
+          { name: 'Squat Jump (or Squat pulse)', sets: '3x15', note: 'Explosive or slow', weight: 'Bodyweight' },
+          { name: 'Dumbbell Swing', sets: '3x15', note: 'Hip hinge power', weight: '15-20 lbs' },
+          { name: 'Push-Up to Row', sets: '3x10', note: 'Alternate arms', weight: '12-15 lbs' },
+          { name: 'Reverse Lunge + Knee Drive', sets: '3x10 each', note: 'Balance challenge', weight: '10-15 lbs' },
+          { name: 'Band Glute Kickback', sets: '3x15 each', note: 'Squeeze glute at top', weight: 'Band only' },
+          { name: 'Plank to Down Dog', sets: '3x10', note: 'Flow between positions', weight: 'Bodyweight' }
+        ]}
+      ]
+    }
+  ],
+  nutrition: [
+    { icon: '🥩', title: 'Protein First', tip: 'Aim for 0.7-1g per lb of bodyweight daily. Prioritize eggs, chicken, Greek yogurt, legumes, cottage cheese.' },
+    { icon: '💧', title: 'Hydration', tip: 'Drink at least 2L of water daily. Add electrolytes on strength days.' },
+    { icon: '🌾', title: 'Complex Carbs', tip: 'Time carbs around workouts. Oats, rice, sweet potato, fruit for energy and recovery.' },
+    { icon: '🥑', title: 'Healthy Fats', tip: "Don't fear fat. Avocado, nuts, olive oil support hormones and satiety." },
+    { icon: '📉', title: 'Mild Deficit', tip: 'For fat loss, aim for a 200-300 calorie deficit. Too much slows muscle building.' },
+    { icon: '😴', title: 'Sleep & Recovery', tip: '7-9 hours sleep is non-negotiable. This is when your body actually recomps.' }
+  ],
+  tips: [
+    'Progressive overload: add weight or reps each week when the last set feels easy.',
+    'Walking is training — don't skip it. It aids recovery and burns fat gently.',
+    'Rest 60-90 sec between sets for strength; 30 sec for circuits.',
+    'Track workouts in a notebook. Seeing progress is the best motivation.',
+    'Results appear in weeks 6-10. Trust the process in month 1.'
+  ]
+};
+
+var typeColors = {
+  Strength: { bg: '#2D2D2D', text: '#fff' },
+  Walk: { bg: '#5A8A6A', text: '#fff' },
+  Active: { bg: '#8E6BAA', text: '#fff' },
+  Rest: { bg: '#E8E0D5', text: '#666' }
+};
+
+var activePhase = 0, activeWorkout = 0, activeTab = 'schedule';
+var currentWeek = parseInt(localStorage.getItem('recomp_current_week') || '1', 10);
+
+function getPhase() { return plan.phases[activePhase]; }
+
+function renderPhaseTabs() {
+  var el = document.getElementById('phaseTabs');
+  el.innerHTML = plan.phases.map(function(p, i) {
+    var on = i === activePhase;
+    return '<button class="ptab' + (on ? ' active' : '') + '"' +
+      ' style="border-bottom-color:' + (on ? p.color : 'transparent') + '"' +
+      ' onclick="setPhase(' + i + ')">' +
+      '<div class="ptab-ey" style="color:' + p.color + '">Phase ' + p.number + '</div>' +
+      '<div class="ptab-name">' + p.name + '</div>' +
+      '<div class="ptab-mo">' + p.months + '</div>' +
+      '</button>';
+  }).join('');
+}
+
+function renderFocus() {
+  var p = getPhase();
+  var bar = document.getElementById('focusBar');
+  bar.style.backgroundColor = p.accent;
+  bar.style.borderLeftColor = p.color;
+  var ey = document.getElementById('focusEy');
+  ey.style.color = p.color;
+  document.getElementById('focusTxt').textContent = p.focus;
+}
+
+function renderSubTabs() {
+  var p = getPhase();
+  var ids = ['schedBtn', 'workBtn'];
+  var tabs = ['schedule', 'workouts'];
+  for (var i = 0; i < 2; i++) {
+    var btn = document.getElementById(ids[i]);
+    var on = activeTab === tabs[i];
+    btn.style.borderColor = on ? p.color : '#D0C8BE';
+    btn.style.background = on ? p.color : 'transparent';
+    btn.style.color = on ? '#fff' : '#666';
+  }
+}
+
+function renderSchedule() {
+  var p = getPhase();
+  var wk = p.weeks[0];
+  var rows = wk.schedule.map(function(d) {
+    var tc = typeColors[d.type] || { bg: '#eee', text: '#333' };
+    return '<div class="sched-item">' +
+      '<div class="sched-day">' + d.day + '</div>' +
+      '<div class="sched-icon">' + d.icon + '</div>' +
+      '<div class="sched-lbl">' + d.label + '</div>' +
+      '<div class="type-badge" style="background:' + tc.bg + ';color:' + tc.text + '">' + d.type + '</div>' +
+      '</div>';
+  }).join('');
+  document.getElementById('schedView').innerHTML =
+    '<div class="sched-week">' + wk.label + '</div>' +
+    '<div class="sched-list">' + rows + '</div>';
+}
+
+function renderWorkouts() {
+  var p = getPhase();
+  var workout = p.workouts[activeWorkout];
+  var wTabs = p.workouts.map(function(w, i) {
+    var on = i === activeWorkout;
+    return '<button class="wtab' + (on ? ' active' : '') + '"' +
+      ' style="border-color:' + (on ? p.color : '#D0C8BE') + ';background:' + (on ? p.color : 'transparent') + ';color:' + (on ? '#fff' : '#555') + '"' +
+      ' onclick="setWorkout(' + i + ')">' + w.name + '</button>';
+  }).join('');
+  var exRows = workout.exercises.map(function(ex, i) {
+    return '<div class="ex-row">' +
+      '<div class="ex-num" style="background:' + p.accent + ';border-color:' + p.color + ';color:' + p.color + '">' + (i + 1) + '</div>' +
+      '<div class="ex-info">' +
+        '<div class="ex-name">' + ex.name + '</div>' +
+        '<div class="ex-note">' + ex.note + '</div>' +
+      '</div>' +
+      '<div class="ex-meta">' +
+        '<div class="sets-badge" style="color:' + p.color + ';background:' + p.accent + '">' + ex.sets + '</div>' +
+        (ex.weight ? '<div class="wt-badge">🏋️ ' + ex.weight + '</div>' : '') +
+      '</div>' +
+      '</div>';
+  }).join('');
+  document.getElementById('workView').innerHTML =
+    '<div class="wtabs">' + wTabs + '</div>' +
+    '<div>' + exRows + '</div>';
+}
+
+function renderWeek() {
+  document.getElementById('wkNum').textContent = currentWeek;
+  var prev = document.getElementById('prevWk');
+  var next = document.getElementById('nextWk');
+  prev.disabled = currentWeek <= 1;
+  next.disabled = currentWeek >= 12;
+  prev.style.color = currentWeek <= 1 ? '#555' : '#C8A97E';
+  next.style.color = currentWeek >= 12 ? '#555' : '#C8A97E';
+  document.getElementById('wkPhase').textContent =
+    currentWeek <= 4 ? 'Phase 1 · Foundation' :
+    currentWeek <= 8 ? 'Phase 2 · Build' :
+    'Phase 3 · Sculpt';
+}
+
+function renderNutrition() {
+  document.getElementById('nutGrid').innerHTML = plan.nutrition.map(function(n) {
+    return '<div class="nut-card">' +
+      '<div class="nut-ico">' + n.icon + '</div>' +
+      '<div class="nut-title">' + n.title + '</div>' +
+      '<div class="nut-tip">' + n.tip + '</div>' +
+      '</div>';
+  }).join('');
+}
+
+function renderTips() {
+  document.getElementById('tipsList').innerHTML = plan.tips.map(function(t) {
+    return '<div class="tip-row"><div class="tip-arrow">&rarr;</div><div class="tip-txt">' + t + '</div></div>';
+  }).join('');
+}
+
+function render() {
+  renderPhaseTabs();
+  renderFocus();
+  renderSubTabs();
+  if (activeTab === 'schedule') {
+    document.getElementById('schedView').style.display = '';
+    document.getElementById('workView').style.display = 'none';
+    renderSchedule();
+  } else {
+    document.getElementById('schedView').style.display = 'none';
+    document.getElementById('workView').style.display = '';
+    renderWorkouts();
+  }
+  renderWeek();
+}
+
+function setPhase(i) { activePhase = i; activeWorkout = 0; activeTab = 'schedule'; render(); }
+function setTab(t) { activeTab = t; render(); }
+function setWorkout(i) { activeWorkout = i; renderWorkouts(); }
+
+document.getElementById('prevWk').onclick = function() {
+  if (currentWeek > 1) { currentWeek--; localStorage.setItem('recomp_current_week', currentWeek); renderWeek(); }
+};
+document.getElementById('nextWk').onclick = function() {
+  if (currentWeek < 12) { currentWeek++; localStorage.setItem('recomp_current_week', currentWeek); renderWeek(); }
+};
+
+renderNutrition();
+renderTips();
+render();
+</script>
+</body>
+</html>
